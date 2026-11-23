@@ -1,0 +1,21 @@
+GARIMPO - ANGULAR 22
+
+COMO ABRIR
+1. Abra esta pasta no VS Code.
+2. No terminal, execute: npm install
+3. Depois execute: npm start (ou npx ng serve).
+4. Acesse http://localhost:4200
+
+ONDE MEXER
+- Produtos iniciais: src/app/services/produto.service.ts
+- Fotos: public/img (usar nome sem .jpg no cadastro)
+- Página inicial: src/app/pages/home.ts
+- Catálogo: src/app/pages/catalogo.ts
+- Detalhes: src/app/pages/produto.ts
+- Cadastro e edição: src/app/pages/gerenciar.ts
+- Cores e tamanhos: src/styles.css
+- Menu e rotas: src/app/app.ts e src/app/app-routing.module.ts
+
+O catálogo agora tem 24 peças fictícias usando as imagens do projeto original.
+Os dados ficam em memória (mock objects): cadastros e alterações são perdidos ao atualizar a página.
+Isso mantém o escopo do Trabalho 2 descrito no Kanban: sem API nem banco de dados.

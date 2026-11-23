@@ -2,7 +2,8 @@ import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ProdutoService } from '../services/produto.service';
+import { ProdutoService, Produto } from '../services/produto.service';
+import { CarrinhoService } from '../services/carrinho.service';
 
 @Component({
   standalone: true,
@@ -11,7 +12,8 @@ import { ProdutoService } from '../services/produto.service';
     <section class="conteudo">
       <span class="etiqueta">NOSSO CATÁLOGO</span>
       <h1>Encontre sua próxima peça</h1>
-      <input class="campo" type="text" name="pesquisa" placeholder="Pesquisar por nome ou categoria..." [(ngModel)]="pesquisa">
+      <input class="campo" type="text" name="pesquisa" placeholder="Pesquisar por nome, categoria ou tamanho..." [(ngModel)]="pesquisa">
+      <p>{{ produtos.pesquisar(pesquisa).length }} peça(s) encontrada(s)</p>
       <div class="grade">
         @for (produto of produtos.pesquisar(pesquisa); track produto.id) {
           <article class="card clicavel" (click)="abrir(produto.id)">
@@ -21,6 +23,7 @@ import { ProdutoService } from '../services/produto.service';
               <p>{{ produto.categoria }} · Tamanho {{ produto.tamanho }}</p>
               <strong>{{ produto.preco | currency:'BRL' }}</strong>
               <p>{{ produto.descricao }}</p>
+              <button class="botao" (click)="adicionar(produto, $event)">Adicionar ao carrinho</button>
             </div>
           </article>
         } @empty {
@@ -32,6 +35,8 @@ import { ProdutoService } from '../services/produto.service';
 })
 export class Catalogo {
   produtos = inject(ProdutoService);
+  carrinho = inject(CarrinhoService);
+  adicionar(produto: Produto, evento: Event): void { evento.stopPropagation(); this.carrinho.adicionar(produto); }
   private router = inject(Router);
   pesquisa = '';
 

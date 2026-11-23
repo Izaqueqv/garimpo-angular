@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CarrinhoService } from './services/carrinho.service';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
@@ -12,6 +13,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
       <nav>
         <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{exact:true}">Início</a>
         <a routerLink="/produtos" routerLinkActive="ativo">Produtos</a>
+        <a routerLink="/lista" routerLinkActive="ativo">Lista de peças</a>
+        <a routerLink="/carrinho" routerLinkActive="ativo">Carrinho ({{ carrinho.quantidade() }})</a>
         <a routerLink="/gerenciar" routerLinkActive="ativo">Gerenciar peças</a>
       </nav>
     </header>
@@ -19,4 +22,4 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     <footer>© 2026 Garimpo - Brechó online</footer>
   `
 })
-export class App {}
+export class App { carrinho = inject(CarrinhoService); }

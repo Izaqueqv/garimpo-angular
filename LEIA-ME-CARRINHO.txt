@@ -1,0 +1,10 @@
+Lista: src/app/pages/lista.ts
+Carrinho: src/app/pages/carrinho.ts
+Logica: src/app/services/carrinho.service.ts
+Produtos: src/app/services/produto.service.ts
+Estilo: src/styles.css
+Menu: src/app/app.ts
+Rotas: src/app/app-routing.module.ts
+Carrinho em memoria; sem pagamentos.
+npm install
+npm start

@@ -14,8 +14,8 @@ main { min-height: 75vh; }
 .hero h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.05; margin: 15px 0; }
 .hero p { color: #625e55; max-width: 500px; margin-bottom: 28px; }
 .etiqueta { color: #987400; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
-.botao { display: inline-block; border: 0; background: #263bce; color: white; padding: 12px 22px; border-radius: 3px; cursor: pointer; font-weight: bold; }
-.botao:hover { background: #1c2da5; color: white; }
+.botao { display: inline-block; border: 0; background: #60513e; color: white; padding: 12px 22px; border-radius: 3px; cursor: pointer; font-weight: bold; }
+.botao:hover { background: #443827; color: white; }
 .secundario { background: #777; margin-left: 8px; }
 .conteudo { max-width: 1150px; margin: 45px auto; padding: 0 25px; }
 .conteudo h1 { font-size: 36px; margin: 10px 0 25px; }
@@ -35,7 +35,7 @@ main { min-height: 75vh; }
 .acoes { grid-column: 1 / -1; }
 .lista { background: white; border: 1px solid #ddd8cc; }
 .linha-produto { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #eee; gap: 10px; }
-.link { background: none; border: 0; color: #263bce; cursor: pointer; margin-left: 12px; }
+.link { background: none; border: 0; color: #60513e; cursor: pointer; margin-left: 12px; }
 .excluir { color: #a33a2c; }
 .erro { grid-column: 1 / -1; color: #a33a2c; font-size: 14px; margin: 0; }
 footer { background: #25231f; color: #ddd8cc; text-align: center; padding: 25px; margin-top: 50px; }
@@ -53,3 +53,16 @@ footer { background: #25231f; color: #ddd8cc; text-align: center; padding: 25px;
   .acoes { grid-column: auto; }
   .linha-produto { align-items: flex-start; flex-direction: column; }
 }
+/* Ajustes simples para telas pequenas e cards de produtos */
+.card img { background: #eee9df; }
+.card-info { min-height: 165px; }
+.botao:focus-visible, .link:focus-visible, a:focus-visible { outline: 2px solid #987400; outline-offset: 3px; }
+
+.resumo-lista { background:white; padding:22px; border:1px solid #ddd8cc; margin:20px 0; }
+.lista-cards { display:grid; gap:15px; margin-top:22px; }
+.lista-card { display:flex; gap:22px; background:white; padding:16px; border:1px solid #ddd8cc; }
+.lista-card img { width:150px; height:160px; object-fit:cover; }
+.lista-card h2 { font-size:23px; margin:8px 0; }
+.acoes-lista { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:15px; }
+.acoes-lista .secundario { margin-left:0; }
+@media(max-width:600px) { .lista-card { flex-direction:column; } .lista-card img { width:100%; height:230px; } }
