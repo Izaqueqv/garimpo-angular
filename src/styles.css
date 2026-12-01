@@ -1,18 +1,32 @@
+/*
+ * styles.css — ESTILOS GLOBAIS
+ * Este CSS vale para o site inteiro (está registrado em angular.json, na opção "styles").
+ * Os componentes usam estas classes no HTML (ex.: class="botao", class="card").
+ */
+
+/* ---------- Base: aplicada a todas as páginas ---------- */
 * { box-sizing: border-box; }
 body { margin: 0; background: #f2f0ea; color: #24221e; font-family: Arial, sans-serif; line-height: 1.5; }
 a { text-decoration: none; color: inherit; }
+
+/* ---------- Faixa do topo, cabeçalho, logo e menu (app.ts) ---------- */
 .aviso { background: #25231f; color: white; text-align: center; padding: 9px; font-size: 13px; }
 .cabecalho { background: #fff; padding: 18px 6%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd8cc; }
 .logo { font-size: 30px; font-weight: bold; letter-spacing: -2px; }
 .logo span { color: #d4a900; }
 nav { display: flex; gap: 25px; }
 nav a { font-size: 15px; }
+/* .ativo é a classe que o routerLinkActive coloca no link da página atual */
 nav a.ativo, nav a:hover { color: #a17d00; }
 main { min-height: 75vh; }
+
+/* ---------- Página inicial (home.ts) ---------- */
 .hero { max-width: 1150px; margin: 55px auto; padding: 35px; display: grid; grid-template-columns: 1fr 0.8fr; align-items: center; gap: 50px; }
 .hero img { width: 100%; max-height: 460px; object-fit: cover; border-radius: 5px; }
 .hero h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.05; margin: 15px 0; }
 .hero p { color: #625e55; max-width: 500px; margin-bottom: 28px; }
+
+/* ---------- Elementos reutilizados em várias páginas ---------- */
 .etiqueta { color: #987400; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
 .botao { display: inline-block; border: 0; background: #60513e; color: white; padding: 12px 22px; border-radius: 3px; cursor: pointer; font-weight: bold; }
 .botao:hover { background: #443827; color: white; }
@@ -20,6 +34,9 @@ main { min-height: 75vh; }
 .conteudo { max-width: 1150px; margin: 45px auto; padding: 0 25px; }
 .conteudo h1 { font-size: 36px; margin: 10px 0 25px; }
 .conteudo h2 { margin-top: 45px; }
+
+/* ---------- Cartões, grade do catálogo e formulário ---------- */
+/* display: grid + repeat(3, 1fr) = grade com 3 colunas de mesma largura */
 .beneficios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .beneficios article, .card { background: white; padding: 18px; border: 1px solid #e2ded5; border-radius: 4px; }
 .beneficios p, .card p { color: #625e55; }
@@ -30,21 +47,32 @@ main { min-height: 75vh; }
 .card-info { padding: 15px; }
 .card-info h3 { margin: 0 0 5px; }
 .card-info strong { font-size: 19px; }
+/* Formulário da página Gerenciar (gerenciar.ts) */
 .formulario { background: white; padding: 22px; border: 1px solid #ddd8cc; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; }
 .formulario label { font-size: 14px; font-weight: bold; }
 .acoes { grid-column: 1 / -1; }
+/* Lista de produtos cadastrados (gerenciar.ts) */
 .lista { background: white; border: 1px solid #ddd8cc; }
 .linha-produto { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #eee; gap: 10px; }
 .link { background: none; border: 0; color: #60513e; cursor: pointer; margin-left: 12px; }
 .excluir { color: #a33a2c; }
 .erro { grid-column: 1 / -1; color: #a33a2c; font-size: 14px; margin: 0; }
+
+/* ---------- Rodapé ---------- */
 footer { background: #25231f; color: #ddd8cc; text-align: center; padding: 25px; margin-top: 50px; }
+
+/* ---------- Cartão clicável do catálogo e página de detalhe (produto.ts) ---------- */
 .clicavel { cursor: pointer; transition: transform .15s; }
 .clicavel:hover { transform: translateY(-3px); }
 .detalhe { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .detalhe img { width: 100%; max-height: 520px; object-fit: cover; border-radius: 4px; }
 .detalhe .preco { display: block; font-size: 28px; margin-bottom: 10px; }
 .detalhe .botao { margin-top: 15px; }
+
+/* ---------- RESPONSIVIDADE ----------
+ * @media: as regras abaixo só valem em telas com até 700px de largura (celulares).
+ * As grades passam a ter 1 coluna só, e o menu quebra em mais de uma linha.
+ */
 @media (max-width: 700px) {
   .cabecalho { align-items: flex-start; gap: 15px; flex-direction: column; }
   nav { flex-wrap: wrap; gap: 14px; }
@@ -58,6 +86,7 @@ footer { background: #25231f; color: #ddd8cc; text-align: center; padding: 25px;
 .card-info { min-height: 165px; }
 .botao:focus-visible, .link:focus-visible, a:focus-visible { outline: 2px solid #987400; outline-offset: 3px; }
 
+/* ---------- Lista de peças (lista.ts) e carrinho (carrinho.ts) ---------- */
 .resumo-lista { background:white; padding:22px; border:1px solid #ddd8cc; margin:20px 0; }
 .lista-cards { display:grid; gap:15px; margin-top:22px; }
 .lista-card { display:flex; gap:22px; background:white; padding:16px; border:1px solid #ddd8cc; }

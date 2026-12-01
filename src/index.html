@@ -1,12 +1,21 @@
 <!doctype html>
+<!--
+  index.html — A ÚNICA PÁGINA HTML DO SITE
+  Angular cria uma "SPA" (Single Page Application = aplicação de página única):
+  o navegador carrega só este arquivo, e o Angular troca o conteúdo da tela
+  conforme o usuário navega, sem recarregar a página inteira.
+-->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <title>Garimpo | Brechó online</title>
+  <!-- base href="/" diz ao Angular que as rotas começam na raiz do site (ex.: /produtos) -->
   <base href="/">
+  <!-- Faz o site se adaptar à largura da tela do celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
+  <!-- O Angular procura esta tag e coloca aqui dentro o componente App (selector: 'app-root' em app.ts) -->
   <app-root></app-root>
 </body>
 </html>

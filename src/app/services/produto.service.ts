@@ -1,17 +1,46 @@
+/*
+ * =====================================================================
+ * produto.service.ts — SERVICE DE PRODUTOS (regras de negócio + dados)
+ * =====================================================================
+ * O que é um SERVICE?
+ *   É uma classe que guarda DADOS e REGRAS que várias páginas precisam usar.
+ *   Assim a lógica fica em um lugar só, e as páginas (componentes) cuidam
+ *   apenas de mostrar a tela. Ex.: o Catálogo, a Lista, o Detalhe e o
+ *   Gerenciar usam este mesmo service para ler e alterar os produtos.
+ *
+ * O que são MOCK OBJECTS?
+ *   "Mock" = dados de mentira/simulados. Como ainda não temos API nem banco
+ *   de dados, os produtos ficam em um array aqui dentro. Por isso, se a
+ *   página for recarregada (F5), tudo volta ao estado inicial.
+ *
+ * [Requisitos do trabalho: service com regras de negócio, mock objects]
+ * =====================================================================
+ */
 import { Injectable } from '@angular/core';
 
+// INTERFACE: define o "formato" que todo produto precisa ter.
+// É como um contrato: o TypeScript acusa erro se faltar algum campo ou se o tipo estiver errado
+// (por exemplo, colocar texto no preço).
+// "export" permite que outros arquivos importem e usem esta interface.
 export interface Produto {
-  id: number;
+  id: number;         // número único de cada produto (identificador)
   nome: string;
-  categoria: string;
-  tamanho: string;
+  categoria: string;  // Roupas, Casacos, Acessórios ou Calçados
+  tamanho: string;    // string porque pode ser "M", "38" ou "Único"
   preco: number;
-  imagem: string;
+  imagem: string;     // nome do arquivo em public/img, SEM o ".jpg"
   descricao: string;
 }
 
+// @Injectable({ providedIn: 'root' }) diz ao Angular:
+// "crie UMA única instância deste service e compartilhe com a aplicação inteira".
+// Por isso, se o Gerenciar cadastrar um produto, ele aparece também no Catálogo e na Lista:
+// todas as páginas estão usando o MESMO objeto e o MESMO array.
 @Injectable({ providedIn: 'root' })
 export class ProdutoService {
+  // MOCK OBJECTS: lista de produtos fictícios (Produto[] = "array de Produto").
+  // "private" = só este service pode mexer diretamente no array. As páginas precisam
+  // usar os métodos abaixo (listar, adicionar, excluir...), o que mantém as regras organizadas.
   // Para adicionar uma peça, basta copiar uma linha e trocar os dados.
   // As imagens ficam na pasta public/img.
   private produtos: Produto[] = [
@@ -40,24 +69,45 @@ export class ProdutoService {
     { id: 23, nome: 'Jaqueta com bolsos', categoria: 'Casacos', tamanho: 'M', preco: 135, imagem: 'jaqueta-bolso', descricao: 'Jaqueta com bolsos funcionais.' },
     { id: 24, nome: 'Jaqueta com punhos', categoria: 'Casacos', tamanho: 'P', preco: 129, imagem: 'jaqueta-punho', descricao: 'Jaqueta com acabamento nos punhos.' }
   ];
+
+  // ---------------------------------------------------------------
+  // MÉTODOS (as "regras de negócio"). Formam um CRUD:
+  //   Create = adicionar | Read = listar/buscar/pesquisar | Update = atualizar | Delete = excluir
+  // ---------------------------------------------------------------
+
+  // LISTAR: devolve todos os produtos. Usado na Lista de peças e no Gerenciar.
   listar(): Produto[] {
     return this.produtos;
   }
 
+  // BUSCAR: encontra UM produto pelo id. Usado na página de detalhe (/produtos/:id).
+  // .find() percorre o array e devolve o primeiro item que satisfaz a condição.
+  // O retorno é "Produto | undefined" porque, se o id não existir, não há produto para devolver.
   buscar(id: number): Produto | undefined {
     return this.produtos.find(p => p.id === id);
   }
 
+  // PESQUISAR: filtra os produtos pelo texto digitado na busca do Catálogo.
+  //   1. trim() tira espaços do começo e do fim; toLowerCase() deixa tudo minúsculo,
+  //      assim "JAQUETA" e "jaqueta" dão o mesmo resultado.
+  //   2. Junta nome + categoria + tamanho em um texto só e verifica se ele contém (includes)
+  //      o termo pesquisado. Assim dá para buscar por "jaqueta", "casacos" ou "M".
+  //   3. .filter() devolve um NOVO array só com os produtos que passaram no teste.
+  // Se a busca estiver vazia, todo texto "contém" uma string vazia, então todos aparecem.
   pesquisar(texto: string): Produto[] {
     const termo = texto.trim().toLowerCase();
     return this.produtos.filter(p => (p.nome + ' ' + p.categoria + ' ' + p.tamanho).toLowerCase().includes(termo));
   }
 
+  // ADICIONAR (cadastrar): gera um id novo para o produto e coloca no fim do array (push).
   adicionar(produto: Produto): void {
     produto.id = this.proximoId();
     this.produtos.push(produto);
   }
 
+  // ATUALIZAR (editar): procura a POSIÇÃO do produto no array pelo id (findIndex)
+  // e troca o produto antigo pelo novo.
+  // findIndex devolve -1 quando não encontra, por isso a verificação "indice !== -1".
   atualizar(produtoAtualizado: Produto): void {
     const indice = this.produtos.findIndex(p => p.id === produtoAtualizado.id);
     if (indice !== -1) {
@@ -65,10 +115,17 @@ export class ProdutoService {
     }
   }
 
+  // EXCLUIR: cria um novo array com todos os produtos MENOS o que tem o id informado.
   excluir(id: number): void {
     this.produtos = this.produtos.filter(p => p.id !== id);
   }
 
+  // Calcula o próximo id disponível: pega o MAIOR id existente e soma 1.
+  //   .map(p => p.id)  → transforma a lista de produtos em uma lista só de ids: [1, 2, 3...]
+  //   Math.max(...)    → o "..." (spread) espalha o array como argumentos e retorna o maior valor
+  // Se não houver nenhum produto, começa do 1.
+  // (condição ? valorSeVerdadeiro : valorSeFalso) é o OPERADOR TERNÁRIO, um if/else em uma linha.
+  // "private" porque só o próprio service precisa usar este método.
   private proximoId(): number {
     return this.produtos.length > 0
       ? Math.max(...this.produtos.map(p => p.id)) + 1
